@@ -38,10 +38,10 @@ function ClockIcon({ className }: { className?: string }) {
 }
 
 const features = [
-  { icon: TicketIcon, title: 'Digital Permits', desc: 'Buy and manage parking permits instantly from your phone.' },
-  { icon: CarIcon, title: 'Vehicle Management', desc: 'Register your vehicles and switch between them in seconds.' },
-  { icon: ShieldIcon, title: 'Secure Payments', desc: 'Powered by Stripe. Your payment details are always safe.' },
-  { icon: ClockIcon, title: 'Instant Activation', desc: 'Permits activate immediately — no waiting, no paperwork.' },
+  { icon: TicketIcon, title: 'Season Tickets', desc: 'Daily, weekly, or monthly — pick what suits you and save.' },
+  { icon: CarIcon, title: 'Your Vehicles', desc: 'Add your cars and manage them all in one place.' },
+  { icon: ShieldIcon, title: 'Safe & Secure', desc: 'Payments handled by Stripe. Simple, safe, sorted.' },
+  { icon: ClockIcon, title: 'Ready Straight Away', desc: 'Your permit starts the moment you buy it. No fuss.' },
 ]
 
 export default function HomePage() {
@@ -85,17 +85,17 @@ export default function HomePage() {
           <h1 className="animate-fade-in-up stagger-1 text-5xl font-display font-extrabold leading-[1.1] tracking-tight sm:text-7xl">
             Parking made{' '}
             <span className="bg-gradient-to-r from-accent-light via-accent to-teal-300 bg-clip-text text-transparent">
-              effortless
+              easy
             </span>
           </h1>
 
           <p className="animate-fade-in-up stagger-2 mx-auto mt-6 max-w-xl text-lg text-gray-400 leading-relaxed sm:text-xl">
-            Buy permits, manage your vehicles, and stay on top of your parking — all from one beautiful app.
+            Season tickets for Kyle Rise Car Park, right from your phone. No machines, no hassle — just park and go.
           </p>
 
           <div className="animate-fade-in-up stagger-3 mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/register" className="group relative w-full overflow-hidden rounded-full bg-accent px-8 py-4 text-center font-display font-semibold text-white transition-all hover:bg-accent-dark hover:shadow-xl hover:shadow-accent/20 sm:w-auto">
-              <span className="relative z-10">Create Free Account</span>
+              <span className="relative z-10">Get Started — It&apos;s Free</span>
               <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform group-hover:translate-x-full duration-700" />
             </Link>
             <Link href="/login" className="glass w-full rounded-full px-8 py-4 text-center font-display font-semibold text-white transition hover:bg-white/15 sm:w-auto">
@@ -124,7 +124,7 @@ export default function HomePage() {
       <section className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <p className="text-sm text-gray-500">Trusted by residents at</p>
+            <p className="text-sm text-gray-500">Located at</p>
             <p className="font-display font-semibold text-gray-300">Kyle Rise, Ayr</p>
           </div>
           <div>
