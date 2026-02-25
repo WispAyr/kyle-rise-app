@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import Providers from './providers'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Kyle Rise Car Park | Digital Parking Permits',
-  description: 'Manage your parking permits, vehicles, and tickets at Kyle Rise Car Park, Ayr. Powered by Parkwise.',
-  keywords: 'parking, permits, Kyle Rise, Ayr, Parkwise, car park',
+  description: 'Manage your parking permits, vehicles, and tickets at Kyle Rise Car Park, Ayr. An app by Local Connect.',
+  keywords: 'parking, permits, Kyle Rise, Ayr, Local Connect, car park',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#0f172a" />
       </head>
       <body className="min-h-screen bg-surface text-gray-900 antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

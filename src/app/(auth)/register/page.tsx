@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 export default function RegisterPage() {
   const router = useRouter()
   const [form, setForm] = useState({ name: '', email: '', password: '' })
+  const [agreed, setAgreed] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -90,9 +91,25 @@ export default function RegisterPage() {
             </div>
           )}
         </div>
+        <div className="flex items-start gap-2">
+          <input
+            type="checkbox"
+            id="agree-terms"
+            checked={agreed}
+            onChange={e => setAgreed(e.target.checked)}
+            required
+            className="mt-1 h-4 w-4 rounded border-gray-300 text-accent focus:ring-accent"
+          />
+          <label htmlFor="agree-terms" className="text-sm text-gray-600">
+            I agree to the{' '}
+            <Link href="/terms" className="text-accent hover:underline" target="_blank">Terms &amp; Conditions</Link>
+            {' '}and{' '}
+            <Link href="/privacy" className="text-accent hover:underline" target="_blank">Privacy Policy</Link>
+          </label>
+        </div>
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !agreed}
           className="w-full rounded-xl bg-accent py-3.5 font-display font-semibold text-white transition hover:bg-accent-dark disabled:opacity-50 active:scale-[0.98]"
         >
           {loading ? (

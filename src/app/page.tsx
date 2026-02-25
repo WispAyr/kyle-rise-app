@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-4xl text-center">
           <div className="animate-fade-in-up mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm text-accent-light">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-light animate-pulse" />
-            Managed by Parkwise
+            An app by Local Connect
           </div>
 
           <h1 className="animate-fade-in-up stagger-1 text-5xl font-display font-extrabold leading-[1.1] tracking-tight sm:text-7xl">
@@ -133,14 +133,20 @@ export default function HomePage() {
           </div>
           <div>
             <p className="text-sm text-gray-500">Managed by</p>
-            <p className="font-display font-semibold text-gray-300">Parkwise</p>
+            <p className="font-display font-semibold text-gray-300">Local Connect</p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="border-t border-white/5 px-6 py-8 text-center text-sm text-gray-600">
-        © {new Date().getFullYear()} Kyle Rise Car Park. Managed by Parkwise.
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-4">
+          <Link href="/privacy" className="hover:text-gray-400 transition">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-gray-400 transition">Terms &amp; Conditions</Link>
+          <Link href="/cookies" className="hover:text-gray-400 transition">Cookies</Link>
+        </div>
+        <p>© {new Date().getFullYear()} Kyle Rise Car Park. An app by Local Connect.</p>
+        <p className="mt-1 text-gray-700">LCPM (Local Car Park Management Ltd)</p>
       </footer>
     </main>
   )

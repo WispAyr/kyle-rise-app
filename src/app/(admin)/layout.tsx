@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { signOut } from 'next-auth/react'
+import { useSession, signOut } from 'next-auth/react'
 
 const navItems = [
   { href: '/admin', label: 'Overview', icon: '📊' },
@@ -12,8 +12,67 @@ const navItems = [
   { href: '/admin/analytics', label: 'Analytics', icon: '📈' },
 ]
 
+function AccessDenied() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4">
+      <div className="mx-auto max-w-md text-center">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-50">
+          <span className="text-4xl">🔒</span>
+        </div>
+        <h1 className="mb-2 font-display text-2xl font-bold text-brand-dark">Access Denied</h1>
+        <p className="mb-6 text-gray-500">
+          Sorry, this area is for site administrators only. If you think you should have access, please get in touch.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <Link href="/dashboard" className="rounded-xl bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-dark">
+            Go to Dashboard
+          </Link>
+          <button onClick={() => signOut({ callbackUrl: '/login' })} className="rounded-xl border border-gray-200 px-6 py-3 font-semibold text-gray-600 transition hover:bg-gray-50">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function NotLoggedIn() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4">
+      <div className="mx-auto max-w-md text-center">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-amber-50">
+          <span className="text-4xl">👋</span>
+        </div>
+        <h1 className="mb-2 font-display text-2xl font-bold text-brand-dark">Sign In Required</h1>
+        <p className="mb-6 text-gray-500">
+          You need to sign in to access the admin area.
+        </p>
+        <Link href="/login" className="inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-dark">
+          Sign In
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+function Loading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-surface">
+      <div className="text-center">
+        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-accent" />
+        <p className="text-sm text-gray-400">Loading...</p>
+      </div>
+    </div>
+  )
+}
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const { data: session, status } = useSession()
+
+  if (status === 'loading') return <Loading />
+  if (!session?.user) return <NotLoggedIn />
+  if ((session.user as any).role !== 'ADMIN') return <AccessDenied />
 
   return (
     <div className="min-h-screen bg-surface">

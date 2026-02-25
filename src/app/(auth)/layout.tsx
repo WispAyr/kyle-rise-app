@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </p>
         </div>
 
-        <p className="text-sm text-gray-600">© {new Date().getFullYear()} Parkwise</p>
+        <p className="text-sm text-gray-600">© {new Date().getFullYear()} Local Connect</p>
       </div>
 
       {/* Right panel - form */}
