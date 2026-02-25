@@ -10,6 +10,10 @@ export default function RegisterPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const passwordStrength = form.password.length === 0 ? 0 : form.password.length < 6 ? 1 : form.password.length < 10 ? 2 : 3
+  const strengthColors = ['', 'bg-red-400', 'bg-yellow-400', 'bg-green-400']
+  const strengthLabels = ['', 'Weak', 'Fair', 'Strong']
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
@@ -30,22 +34,79 @@ export default function RegisterPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-center text-2xl font-bold text-brand-dark">Create Account</h1>
-      {error && <p className="mb-4 rounded bg-red-50 p-2 text-center text-sm text-red-600">{error}</p>}
+      <div className="mb-6 text-center">
+        <h1 className="font-display text-2xl font-bold text-brand-dark">Create your account</h1>
+        <p className="mt-1 text-sm text-gray-500">Start managing your parking in seconds</p>
+      </div>
+
+      {error && (
+        <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-3 text-center text-sm text-red-600 animate-fade-in">
+          {error}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input type="text" placeholder="Full name" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-          className="w-full rounded-lg border p-3 focus:border-accent focus:outline-none" />
-        <input type="email" placeholder="Email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-          className="w-full rounded-lg border p-3 focus:border-accent focus:outline-none" />
-        <input type="password" placeholder="Password" required minLength={8} value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
-          className="w-full rounded-lg border p-3 focus:border-accent focus:outline-none" />
-        <button type="submit" disabled={loading}
-          className="w-full rounded-lg bg-accent py-3 font-semibold text-white transition hover:bg-accent-dark disabled:opacity-50">
-          {loading ? 'Creating…' : 'Create Account'}
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Full name</label>
+          <input
+            type="text"
+            placeholder="John Smith"
+            required
+            value={form.name}
+            onChange={e => setForm({ ...form, name: e.target.value })}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 transition placeholder:text-gray-400 hover:border-gray-300"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            required
+            value={form.email}
+            onChange={e => setForm({ ...form, email: e.target.value })}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 transition placeholder:text-gray-400 hover:border-gray-300"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
+          <input
+            type="password"
+            placeholder="Min. 8 characters"
+            required
+            minLength={8}
+            value={form.password}
+            onChange={e => setForm({ ...form, password: e.target.value })}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 transition placeholder:text-gray-400 hover:border-gray-300"
+          />
+          {form.password.length > 0 && (
+            <div className="mt-2 flex items-center gap-2 animate-fade-in">
+              <div className="flex flex-1 gap-1">
+                {[1, 2, 3].map(level => (
+                  <div key={level} className={`h-1 flex-1 rounded-full transition-colors ${passwordStrength >= level ? strengthColors[passwordStrength] : 'bg-gray-200'}`} />
+                ))}
+              </div>
+              <span className="text-xs text-gray-500">{strengthLabels[passwordStrength]}</span>
+            </div>
+          )}
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-xl bg-accent py-3.5 font-display font-semibold text-white transition hover:bg-accent-dark disabled:opacity-50 active:scale-[0.98]"
+        >
+          {loading ? (
+            <span className="inline-flex items-center gap-2">
+              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+              Creating account…
+            </span>
+          ) : 'Create Account'}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-gray-500">
-        Already have an account? <Link href="/login" className="text-accent hover:underline">Sign in</Link>
+
+      <p className="mt-6 text-center text-sm text-gray-500">
+        Already have an account?{' '}
+        <Link href="/login" className="font-medium text-accent hover:text-accent-dark transition">Sign in</Link>
       </p>
     </>
   )

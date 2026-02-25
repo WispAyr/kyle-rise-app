@@ -7,11 +7,16 @@ export default function ResetPasswordPage() {
   const { token } = useParams<{ token: string }>()
   const router = useRouter()
   const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (password !== confirm) {
+      setError('Passwords do not match')
+      return
+    }
     setLoading(true)
     setError('')
     const res = await fetch('/api/reset-password', {
@@ -29,14 +34,53 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <h1 className="mb-6 text-center text-2xl font-bold text-brand-dark">New Password</h1>
-      {error && <p className="mb-4 rounded bg-red-50 p-2 text-center text-sm text-red-600">{error}</p>}
+      <div className="mb-6 text-center">
+        <h1 className="font-display text-2xl font-bold text-brand-dark">Set new password</h1>
+        <p className="mt-1 text-sm text-gray-500">Choose a strong password for your account</p>
+      </div>
+
+      {error && (
+        <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-3 text-center text-sm text-red-600 animate-fade-in">
+          {error}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input type="password" placeholder="New password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)}
-          className="w-full rounded-lg border p-3 focus:border-accent focus:outline-none" />
-        <button type="submit" disabled={loading}
-          className="w-full rounded-lg bg-accent py-3 font-semibold text-white transition hover:bg-accent-dark disabled:opacity-50">
-          {loading ? 'Saving…' : 'Set Password'}
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">New password</label>
+          <input
+            type="password"
+            placeholder="Min. 8 characters"
+            required
+            minLength={8}
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 transition placeholder:text-gray-400 hover:border-gray-300"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Confirm password</label>
+          <input
+            type="password"
+            placeholder="••••••••"
+            required
+            minLength={8}
+            value={confirm}
+            onChange={e => setConfirm(e.target.value)}
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 transition placeholder:text-gray-400 hover:border-gray-300"
+          />
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-xl bg-accent py-3.5 font-display font-semibold text-white transition hover:bg-accent-dark disabled:opacity-50 active:scale-[0.98]"
+        >
+          {loading ? (
+            <span className="inline-flex items-center gap-2">
+              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+              Saving…
+            </span>
+          ) : 'Set New Password'}
         </button>
       </form>
     </>
