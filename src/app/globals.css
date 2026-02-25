@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #1a365d;
+  --color-brand: #2a4a7f;
+  --color-brand-light: #3a5a9f;
+  --color-accent: #38b2ac;
+  --color-accent-light: #4fd1c5;
+  --color-accent-dark: #2c9a94;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}

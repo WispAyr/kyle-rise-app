@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TicketType {
+  DAILY
+  WEEKLY_5
+  WEEKLY_7
+  MONTHLY
+  ANNUAL
+}
+
+enum TicketStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String?
+  name          String?
+  phone         String?
+  emailVerified Boolean        @default(false)
+  verifyToken   String?
+  resetToken    String?
+  resetExpires  DateTime?
+  magicToken    String?
+  magicExpires  DateTime?
+  role          Role           @default(USER)
+  vehicles      Vehicle[]
+  tickets       SeasonTicket[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Vehicle {
+  id        String         @id @default(cuid())
+  vrm       String
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isPrimary Boolean        @default(false)
+  tickets   SeasonTicket[]
+  createdAt DateTime       @default(now())
+
+  @@unique([userId, vrm])
+}
+
+model RetailerCode {
+  id                 String         @id @default(cuid())
+  name               String
+  code               String         @unique
+  contactEmail       String?
+  maxUsers           Int            @default(50)
+  discountPercent    Int            @default(20)
+  allowedTicketTypes TicketType[]
+  active             Boolean        @default(true)
+  validFrom          DateTime?
+  validUntil         DateTime?
+  tickets            SeasonTicket[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+}
+
+model SeasonTicket {
+  id              String        @id @default(cuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId       String
+  vehicle         Vehicle       @relation(fields: [vehicleId], references: [id])
+  vehicleVrm      String
+  type            TicketType
+  startDate       DateTime
+  endDate         DateTime
+  status          TicketStatus  @default(PENDING)
+  retailerCodeId  String?
+  retailerCode    RetailerCode? @relation(fields: [retailerCodeId], references: [id])
+  stripeSessionId String?
+  stripePaymentId String?
+  amountPaid      Int
+  mondayItemId    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model TicketPrice {
+  id           String     @id @default(cuid())
+  type         TicketType @unique
+  priceInPence Int
+  name         String
+  description  String?
+  active       Boolean    @default(true)
+}
